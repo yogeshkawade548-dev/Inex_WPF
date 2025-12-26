@@ -1,0 +1,113 @@
+<Window x:Class="Inex.Masters.Inventory.Supplier.SupplierMaster"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Inex.Masters.Inventory.Supplier"
+        xmlns:syncfusion="http://schemas.syncfusion.com/wpf"
+          xmlns:fa="http://schemas.fontawesome.io/icons/"
+        mc:Ignorable="d"
+        Title="SupplierMaster" Height="500" Width="950" Background="AliceBlue" >
+    <Border BorderThickness="1" BorderBrush="Black">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <GroupBox Grid.Row="0" Header="Search Supplier" FontSize="14" BorderThickness="1" BorderBrush="Black" Margin="5">
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Label Name="lblSupplierName" Content="Supplier Name" FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                    <TextBox Grid.Column="1" Name="txtSupplierName" Height="Auto" Width="100" Margin="5"/>
+                    <Label Grid.Column="2" Name="lblContactPerson" Content="Contact Person" FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                    <TextBox Grid.Column="3" Name="txtContactPerson" Height="Auto" Width="100" Margin="5"/>
+                    <Label Grid.Column="4" Name="lblMobileNo" Content="Mobile No." FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                    <TextBox Grid.Column="5" Name="txtMobileNo" Height="Auto" Width="100" Margin="5"/>
+                    <Label Grid.Column="6" Name="lblPartyPan" Content="Party Pan" FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                    <TextBox Grid.Column="7" Name="txtPartyPan" Height="Auto" Width="100" Margin="5"/>
+                    <Label Grid.Column="8" Name="lblStatus" Content="Status" FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                    <ComboBox Grid.Column="9" Name="comboStatus" Height="Auto" Width="100" Margin="5" IsEditable="True">
+                        <ComboBoxItem Tag="true">Approved</ComboBoxItem>
+                        <ComboBoxItem Tag="false">Not Approved</ComboBoxItem>
+                        <ComboBoxItem IsSelected="True">All</ComboBoxItem>
+                    </ComboBox>
+
+                    <Label Grid.Row="1" Name="lblShortName" Content="Short Name" FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" Name="txtShortName" Height="Auto" Width="100" Margin="5"/>
+                    <Label Grid.Row="1" Grid.Column="2" Name="lblDrugLicNo" Content="Drug Lic.No." FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                    <TextBox Grid.Row="1" Grid.Column="3" Name="txtDrugLicNo" Height="Auto" Width="100" Margin="5"/>
+                    <Label Grid.Row="1" Grid.Column="4" Name="lblPhoneNo" Content="Phone No." FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                    <TextBox Grid.Row="1" Grid.Column="5" Name="txtPhoneNo" Height="Auto" Width="100" Margin="5"/>
+                    <Label Grid.Row="1" Grid.Column="6" Name="lblPartyGSTIN" Content="Party GSTIN" FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                    <TextBox Grid.Row="1" Grid.Column="7" Name="txtPartyGSTIN" Height="Auto" Width="100" Margin="5"/>
+
+                    <Button Grid.Row="1" Grid.Column="8" Name="btnSearch" Content="Search" Margin="5" Height="25" Width="100"  Click="btnSearch_Click"/>
+                    <Button Grid.Row="2" Grid.Column="9" Name="btnAddNew" Content="Add New" Margin="5" Height="25" Width="100" Click="btnAddNew_Click" />
+                </Grid>
+            </GroupBox>
+
+            <Border Grid.Row="1" BorderBrush="Black" BorderThickness="1" Margin="5">
+                <Label Name="lblListOfItem" Content="List Of Supplier" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" />
+            </Border>
+
+            <syncfusion:SfDataGrid Grid.Row="2" Margin="5" Name="dgSupplier" ColumnSizer="Star" HeaderRowHeight="30" AutoGenerateColumns="False" ShowRowHeader="True">
+                <syncfusion:SfDataGrid.Columns>
+
+
+                    <syncfusion:GridTemplateColumn HeaderText="Edit" Width="60">
+                        <syncfusion:GridTemplateColumn.CellTemplate >
+                            <DataTemplate>
+                                <Button Name="btnEdit" Content="Edit" Click="btnEdit_Click"/>
+                            </DataTemplate>
+                        </syncfusion:GridTemplateColumn.CellTemplate>
+                    </syncfusion:GridTemplateColumn>
+
+                    <syncfusion:GridTemplateColumn HeaderText="Delete" Width="60">
+                        <syncfusion:GridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Name="BtnDelete" Content="Delete" Click="BtnDelete_Click" />
+                            </DataTemplate>
+                        </syncfusion:GridTemplateColumn.CellTemplate>
+                    </syncfusion:GridTemplateColumn>
+
+                    <syncfusion:GridTextColumn HeaderText="Name" MappingName="SupplierName"/>
+                    <syncfusion:GridTextColumn HeaderText="Short Description" MappingName="ShortName"/>
+                    <syncfusion:GridTextColumn HeaderText="Contact Person" MappingName="ContactPerson"/>
+                    <syncfusion:GridTextColumn HeaderText="Email Id" MappingName="EmailId"/>
+                    <syncfusion:GridTextColumn HeaderText="Phone NO." MappingName="phoneNo"/>
+                    <syncfusion:GridTextColumn HeaderText="Mobile No." MappingName="MobileNo"/>
+                    <syncfusion:GridTextColumn HeaderText="Fax No." MappingName="FaxNo"/>
+                    <syncfusion:GridTextColumn HeaderText="PAN" MappingName="PartyPAN"/>
+                    <syncfusion:GridTextColumn HeaderText="Drug Lic. NO." MappingName="DrugLicNo"/>
+                    <syncfusion:GridTextColumn HeaderText="GSTIN" MappingName="PartyGSTIN"/>
+                    <syncfusion:GridTextColumn HeaderText="Address" MappingName="Address"/>
+                    <syncfusion:GridTextColumn HeaderText="Country" MappingName="Country"/>
+                    <syncfusion:GridTextColumn HeaderText="State" MappingName="State"/>
+                    <syncfusion:GridTextColumn HeaderText="District" MappingName="District"/>
+                    <syncfusion:GridTextColumn HeaderText="City" MappingName="City"/>
+                    <!--<syncfusion:GridCheckBoxColumn HeaderText="Approved"/>-->
+
+                </syncfusion:SfDataGrid.Columns>
+            </syncfusion:SfDataGrid>
+
+
+        </Grid>
+    </Border>
+</Window>

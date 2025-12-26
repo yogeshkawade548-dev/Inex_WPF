@@ -1,0 +1,253 @@
+<Window x:Class="Inex.Inventory.Purchase.PurchaseOrder"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Inex.Inventory.Purchase"
+        xmlns:syncfusion="http://schemas.syncfusion.com/wpf"
+          xmlns:fa="http://schemas.fontawesome.io/icons/"
+        
+        mc:Ignorable="d"
+        Title="Purchase Order" Height="500" Width="950" Background="AliceBlue">
+    <Border BorderThickness="1" BorderBrush="Black" Margin="5">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <GroupBox Grid.Row="0" Header="Generate Purchase Order" FontSize="14" BorderThickness="1" BorderBrush="Black" Margin="5" Height="Auto" Width="Auto">
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Label Name="lblStoreName" Content="Store" FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                        <ComboBox Grid.Row="0" Grid.Column="1" Name="comboStore" Height="Auto" Width="100" Margin="5" IsEditable="True" SelectionChanged="comboStore_SelectionChanged"/>
+                        <Label Grid.Row="1" Name="lblSupplierName" Content="Supplier" FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                        <ComboBox Grid.Row="1" Grid.Column="1" Name="comboSupplier" Height="Auto" Width="100" Margin="5" IsEditable="True"/>
+                        <Label Grid.Row="2" Name="lblItemtype" Content="Item Type" FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                        <ComboBox Grid.Row="2" Grid.Column="1" Name="comboItemType" Height="Auto" Width="100" Margin="5" IsEditable="True"/>
+
+                        <Label Grid.Row="0" Grid.Column="2" Name="lblDeliveryDate" Content="Delivery Date" FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                        <DatePicker Grid.Row="0" Grid.Column="3"   x:Name="datePicker" HorizontalAlignment="Left" VerticalAlignment="Top" Width="100"  Height="Auto" Margin="5"/>
+
+                        <Label Grid.Row="1" Grid.Column="2" Name="lblModeOfPayment" Content="Mode Of Payment" FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                        <ComboBox Grid.Row="1" Grid.Column="3" Name="comboModeOfPayment" Height="Auto" Width="100" Margin="5" IsEditable="True"/>
+                        <Label Grid.Row="2"  Grid.Column="2" Name="lblTermOfPayment" Content="Term Of payment" FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                        <ComboBox Grid.Row="2" Grid.Column="3" Name="combolTermOfPayment" Height="Auto" Width="100" Margin="5" IsEditable="True"/>
+                        <Label Grid.Row="3"  Grid.Column="2" Name="lblTaxNature" Content="Tax Nature" FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                        <ComboBox Grid.Row="3" Grid.Column="3" Name="comboTaxNature" Height="Auto" Width="100" Margin="5" IsEditable="True">
+                            <ComboBoxItem Tag="true">GST</ComboBoxItem>
+                            <ComboBoxItem Tag="false">NA</ComboBoxItem>
+                        </ComboBox>
+                    </Grid>
+                </GroupBox>
+
+                <Grid Grid.Column="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <GroupBox  Header="P.O.Receipt" Grid.Column="0"  FontSize="14" BorderThickness="1" BorderBrush="Black" Margin="5" Height="Auto" Width="Auto">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label Grid.Row="0" Grid.Column="0" Name="lblNumber" Content="Number" FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                            <TextBox Grid.Row="0" Grid.Column="1" Name="txtPoReceiptNO" Height="Auto" Width="100" Margin="5" IsEnabled="False"/>
+                            <Label Grid.Row="1" Grid.Column="0" Name="lblPODate" Content="PO Date " FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                            <DatePicker Grid.Row="1" Grid.Column="1"  x:Name="PODatePicker" HorizontalAlignment="Left" VerticalAlignment="Top" Width="100"  Height="Auto" Margin="5"/>
+                        </Grid>
+                    </GroupBox>
+
+                    <GroupBox Grid.Column="1" Header="GRN Type" Visibility="Collapsed" BorderBrush="Gray" BorderThickness="1" FontSize="14" Margin="5,0,5,5">
+                        <RadioButton Margin="5" x:Name="rdoGRNTypeNormal" IsChecked="True"  Content="Normal"/>
+                    </GroupBox>
+
+
+                    <GroupBox Header="PO Type" Grid.Column="2" Grid.Row="0"  FontSize="14" BorderThickness="1" BorderBrush="Black" Margin="5" Height="Auto" Width="Auto">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <RadioButton Grid.Row="0" Margin="0,5,0,0" x:Name="rdoPOTypeDirect" IsChecked="True"  Content="Direct" Checked="RdoPOTypeDirect_Checked"/>
+                            <RadioButton Grid.Row="1" Margin="0,5,0,0" x:Name="rdoPOTypeQuotation" Content="Quotation"/>
+                            <RadioButton Grid.Row="2" Margin="0,5,0,0" x:Name="rdoPOTypeRequisition" Content="Requisition"/>
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+            </Grid>
+
+            <Popup x:Name="PopupItemGrid"  Height="100" StaysOpen="False" IsOpen="False" PlacementTarget="{Binding ElementName=txtGSTAmt}" Placement="AbsolutePoint">
+                <Border BorderBrush="Black" BorderThickness="1" Background="LightYellow">
+                    <syncfusion:SfDataGrid 
+                               x:Name="dgDataGridItem"
+                               AllowEditing="False" 
+                               SelectionUnit="Row"
+                               ColumnSizer="Star"
+                               AllowGrouping="False"          
+                               SelectionMode="Single"           
+                               AutoGenerateColumns="False"
+                               AllowFiltering="False"
+                               ScrollMode="Async"
+                               EditTrigger="OnTap"
+                               ShowRowHeader="True"
+                               AllowSorting="True"
+                               AllowDeleting="True"
+                               GridValidationMode="InEdit"
+                               FontWeight="Bold" FontSize="14px" 
+                        KeyUp="sfDataGridItem_KeyUp"
+                                >
+                        <syncfusion:SfDataGrid.Columns>
+                            <syncfusion:Columns>
+                                <syncfusion:GridTextColumn  MappingName="ItemId" Width="0"/>
+                                <!--<syncfusion:GridTextColumn  MappingName="Code" Width="100" TextAlignment="Right"/>-->
+                                <syncfusion:GridTextColumn HeaderText="Code" MappingName="ItemId" Width="100" TextAlignment="Right"/>
+                                <syncfusion:GridTextColumn   HeaderText="Item Name"  MappingName="ItemName" Width="230" />
+                                <syncfusion:GridPercentColumn HeaderText="GST %" MappingName="GST" Width="100" TextAlignment="Right"/>
+                                <syncfusion:GridCurrencyColumn HeaderText="Purchase Rate"  MappingName="PurchaseRate" Width="100" TextAlignment="Right"/>
+                                <syncfusion:GridTextColumn MappingName="UOMName" HeaderText="UOM" Width="100"/>
+                            </syncfusion:Columns>
+                        </syncfusion:SfDataGrid.Columns>
+                    </syncfusion:SfDataGrid>
+                </Border>
+            </Popup>
+
+
+
+
+
+            <Border Grid.Row="1" BorderBrush="Black" BorderThickness="1" Margin="5">
+                <Label Name="lblListOfItem" Content="List Of Supplier" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" />
+            </Border>
+
+
+            <syncfusion:SfDataGrid Grid.Row="2" Margin="5"
+                              x:Name="dgPurchaseOrder"
+                               AddNewRowPosition="Bottom"
+                               AllowEditing="True" 
+                               SelectionUnit="Row"
+                               ColumnSizer="Star"
+                               AllowGrouping="False"          
+                               AutoGenerateColumns="False"
+                               AllowFiltering="False"
+                               ScrollMode="Async"
+                               EditTrigger="OnTap"
+                               ShowRowHeader="True"
+                               AllowSorting="True"
+                               AllowDeleting="True"
+                               GridValidationMode="InEdit"
+                              KeyUp="dgPurchaseOrder_KeyUp" LostFocus="dgPurchaseOrder_LostFocus"
+                            >
+              
+
+                <syncfusion:SfDataGrid.Columns>
+
+                    <syncfusion:GridTemplateColumn HeaderText="Delete" Width="60">
+                        <syncfusion:GridTemplateColumn.CellTemplate >
+                            <DataTemplate>
+                                <Button fa:Awesome.Content="Close" Name="btnDelete" Content="Delete" HorizontalAlignment="Center" VerticalAlignment="Center" Click="btnDelete_Click"/>
+                            </DataTemplate>
+                        </syncfusion:GridTemplateColumn.CellTemplate>
+                    </syncfusion:GridTemplateColumn>
+
+                    <syncfusion:GridTextColumn AllowEditing="True" HeaderText="Item Name" MappingName="ItemName" x:Name="ComboItemName"/>
+                    <syncfusion:GridTextColumn AllowEditing="True" HeaderText="PO Qty" MappingName="POQuantity"/>
+                    <syncfusion:GridTextColumn AllowEditing="True" HeaderText="HSN Code" MappingName="HSNCode"/>
+                    <syncfusion:GridTextColumn AllowEditing="True" HeaderText="Pur. Rate" MappingName="PurchaseRate"/>
+                    <syncfusion:GridTextColumn AllowEditing="True" HeaderText="Total Amt." MappingName="TotalAmt"/>
+                    <syncfusion:GridTextColumn AllowEditing="True" HeaderText="Disc. %" MappingName="DiscountInPer"/>
+                    <syncfusion:GridTextColumn AllowEditing="True" HeaderText="Disc. Amt." MappingName="DiscountAmt"/>
+                    <syncfusion:GridTextColumn AllowEditing="True" HeaderText="GST %" MappingName="GST"/>
+                    <syncfusion:GridTextColumn AllowEditing="True" HeaderText="GST Amt." MappingName="GSTAmt"/>
+                    <syncfusion:GridTextColumn AllowEditing="True" HeaderText="Net Amt." MappingName="NetAmt"/>
+                </syncfusion:SfDataGrid.Columns>
+            </syncfusion:SfDataGrid>
+
+            <Border Grid.Row="3" BorderBrush="Black" BorderThickness="1" Padding="0,5,5,5" Margin="5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Label Grid.Row="0" Grid.Column="4" Name="lblDisAmt" Content="Discount Amt." FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                    <TextBox Grid.Row="0" Grid.Column="5" Name="txtDiscAmt" Height="Auto" Width="100" Margin="5" IsEnabled="False" PreviewKeyDown="txtTotalAmount_PreviewKeyDown"/>
+                    <Label Grid.Row="0" Grid.Column="6" Name="lblGST" Content="GST" FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                    <TextBox Grid.Row="0" Grid.Column="7" x:Name="txtGSTAmt" Height="Auto" Width="100" Margin="5" IsEnabled="False" PreviewKeyDown="txtTotalAmount_PreviewKeyDown"/>
+                    <Label Grid.Row="1" Grid.Column="6" Name="lblTotalAmt" Content="Total Amt." FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                    <TextBox Grid.Row="1" Grid.Column="7" x:Name="txtTotalAmount" Height="Auto" Width="100" Margin="5" IsEnabled="False" PreviewKeyDown="txtTotalAmount_PreviewKeyDown"/>
+                    <Label Grid.Row="2" Grid.Column="6" Name="lblRoundoffNetAmt" Content="Round off Net Amt." FontSize="12" HorizontalAlignment="Right" Margin="5"/>
+                    <TextBox Grid.Row="2" Grid.Column="7" x:Name="txtNetAmount" Height="Auto" Width="100" Margin="5" IsEnabled="False" TextChanged="txtNetAmount_TextChanged" />
+
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="Auto"></ColumnDefinition>
+                    <ColumnDefinition Width="Auto"></ColumnDefinition>
+                    <ColumnDefinition Width="Auto"></ColumnDefinition>
+                    <ColumnDefinition Width="Auto"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="1" Name="btnSearchPO" Content="SearchPO" Height="Auto" Width="100" Margin="5" Click="btnSearchPO_Click"/>
+                <Button Grid.Column="2" Name="btnSave" Content="Save" Height="Auto" Width="100" Margin="5" Click="btnSave_Click"/>
+                <Button Grid.Column="3" Name="btnNew" Content="New" Height="Auto" Width="100" Margin="5" Click="btnNew_Click"/>
+                <Button Grid.Column="4" Name="btnClose" Content="Close" Height="Auto" Width="100" Margin="5" Click="btnClose_Click"/>
+            </Grid>
+            <Grid Grid.Row="5">
+                <Popup x:Name="PopupWindowReport"    StaysOpen="False" IsOpen="False" Placement="AbsolutePoint">
+                    <Border BorderBrush="Black" BorderThickness="2" Background="Black">
+                    </Border>
+                </Popup>
+            </Grid>
+            <TextBlock HorizontalAlignment="Left" Margin="-774,0,0,71.12" TextWrapping="Wrap" Text="y" Width="100"/>
+        </Grid>
+    </Border>
+</Window>
