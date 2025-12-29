@@ -1,0 +1,6 @@
+D:\backup\HCMS\Inex.Common\bin\Debug\Inex.Common.dll
+D:\backup\HCMS\Inex.Common\bin\Debug\Inex.Common.pdb
+D:\backup\HCMS\Inex.Common\obj\Debug\Inex.Common.csproj.AssemblyReference.cache
+D:\backup\HCMS\Inex.Common\obj\Debug\Inex.Common.csproj.CoreCompileInputs.cache
+D:\backup\HCMS\Inex.Common\obj\Debug\Inex.Common.dll
+D:\backup\HCMS\Inex.Common\obj\Debug\Inex.Common.pdb

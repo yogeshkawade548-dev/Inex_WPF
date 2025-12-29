@@ -1,0 +1,13 @@
+D:\backup\HCMS\Inex.Repository\bin\Debug\Inex.Repository.dll
+D:\backup\HCMS\Inex.Repository\bin\Debug\Inex.Repository.pdb
+D:\backup\HCMS\Inex.Repository\bin\Debug\Dapper.dll
+D:\backup\HCMS\Inex.Repository\bin\Debug\Inex.Common.dll
+D:\backup\HCMS\Inex.Repository\bin\Debug\Inex.Entity.dll
+D:\backup\HCMS\Inex.Repository\bin\Debug\Inex.Common.pdb
+D:\backup\HCMS\Inex.Repository\bin\Debug\Inex.Entity.pdb
+D:\backup\HCMS\Inex.Repository\bin\Debug\Dapper.xml
+D:\backup\HCMS\Inex.Repository\obj\Debug\Inex.Repository.csproj.AssemblyReference.cache
+D:\backup\HCMS\Inex.Repository\obj\Debug\Inex.Repository.csproj.CoreCompileInputs.cache
+D:\backup\HCMS\Inex.Repository\obj\Debug\Inex.Repository.csproj.CopyComplete
+D:\backup\HCMS\Inex.Repository\obj\Debug\Inex.Repository.dll
+D:\backup\HCMS\Inex.Repository\obj\Debug\Inex.Repository.pdb

@@ -1,0 +1,6 @@
+D:\backup\HCMS\Inex.Entity\bin\Debug\Inex.Entity.dll
+D:\backup\HCMS\Inex.Entity\bin\Debug\Inex.Entity.pdb
+D:\backup\HCMS\Inex.Entity\obj\Debug\Inex.Entity.csproj.AssemblyReference.cache
+D:\backup\HCMS\Inex.Entity\obj\Debug\Inex.Entity.csproj.CoreCompileInputs.cache
+D:\backup\HCMS\Inex.Entity\obj\Debug\Inex.Entity.dll
+D:\backup\HCMS\Inex.Entity\obj\Debug\Inex.Entity.pdb
